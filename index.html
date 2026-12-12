@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261212182339">
+<meta name="build" content="20261212184001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -621,6 +621,11 @@ select:focus { outline: none; } select:focus-visible { border-color: var(--accen
 .vrwin .ldrow { flex-wrap: nowrap; } .vrwin .pkbarw { flex: 1; height: 8px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; } .vrwin #vrbar { height: 100%; width: 0; background: var(--accent, #4a9); }
 .vrwin .note.err, #vrmsg.err { color: var(--err, #e66); }
 .vrwin .pkdet summary { cursor: pointer; font-size: 12px; opacity: .8; }
+#vrbox .vre, #vrbox .vrc { position: absolute; pointer-events: auto; touch-action: none; }
+#vrbox .vre { cursor: move; } #vrbox .vre.n { left: 12px; right: 12px; top: -6px; height: 12px; } #vrbox .vre.s { left: 12px; right: 12px; bottom: -6px; height: 12px; } #vrbox .vre.w { top: 12px; bottom: 12px; left: -6px; width: 12px; } #vrbox .vre.e { top: 12px; bottom: 12px; right: -6px; width: 12px; }
+#vrbox .vrc { width: 12px; height: 12px; box-sizing: border-box; background: rgba(255,255,255,.9); border: 1px solid #000; border-radius: 2px; }
+#vrbox .vrc.nw { left: -6px; top: -6px; cursor: nwse-resize; } #vrbox .vrc.se { right: -6px; bottom: -6px; cursor: nwse-resize; } #vrbox .vrc.ne { right: -6px; top: -6px; cursor: nesw-resize; } #vrbox .vrc.sw { left: -6px; bottom: -6px; cursor: nesw-resize; }
+#vrbox.on .vrc { display: none; }
 #vrbox { position: fixed; z-index: 7; pointer-events: none; border: 1px dashed rgba(255,255,255,.85); outline: 1px dashed rgba(0,0,0,.7); box-sizing: border-box; } #vrbox.on { border-color: #ff5a5a; } #vrbox[hidden] { display: none; }
 #vrpickov { position: fixed; z-index: 7000; cursor: crosshair; touch-action: none; background: rgba(255,255,255,.04); } #vrpickov[hidden] { display: none; }
 #vrmark { position: absolute; left: 40%; top: 2px; transform: translateX(-50%); z-index: 23; height: 18px; padding: 0 7px; border-radius: 9px; font: 600 11px ui-monospace, Consolas, monospace; color: #fff; background: rgba(200,40,40,.75); border: 1px solid rgba(255,120,120,.6); line-height: 1; cursor: pointer; } #vrmark[hidden] { display: none; }
@@ -1978,7 +1983,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
   <div class="hbody">
     <p>Video Recorder (Tools) records picture and sound of emulator to a video file or to a ZIP of frames. Picture and sound are taken from every frame emulator makes, so a file has all frames, in step with sound, at any speed of page: pause, max speed and a slow computer make recording longer, not film different. While emulator is paused nothing is recorded.</p>
     <h4>Format</h4><p><b>MP4</b> plays almost everywhere. <b>WebM</b> is smaller at same quality. Video is made by encoders of browser; formats that browser cannot make are grayed. MP4 sound is AAC; a browser with no AAC encoder (Chrome on Linux) gets Opus in MP4: it plays in Chrome, Firefox, VLC, ffmpeg, not in QuickTime. <b>Frames</b>: a ZIP with frame_000001.png ... (or .bmp), info.txt and, with sound, sound.wav (44.1 kHz, 16 bit stereo).</p>
-    <h4>Area and size</h4><p><b>Area</b>: whole picture with border, paper only, or a rectangle. It is outlined on screen. <b>Pick</b>: drag a rectangle over picture. <b>X, Y, W, H</b> are in pixels of core frame, which is doubled: a ZX pixel is 2 pixels, paper is 512 × 384. <b>Size</b>: output pixels for a ZX pixel; 2 keeps pixels as they are, 4 and more keep pixel art sharp after video compression.</p>
+    <h4>Area and size</h4><p><b>Area</b>: whole picture with border, paper only, or a rectangle. It is outlined on screen. <b>Pick</b>: drag a rectangle over picture. Drag an edge of the outline to move it, a corner to resize it; moving works while recording too (file keeps its size). <b>X, Y, W, H</b> are in pixels of core frame, which is doubled: a ZX pixel is 2 pixels, paper is 512 × 384. <b>Size</b>: output pixels for a ZX pixel; 2 keeps pixels as they are, 4 and more keep pixel art sharp after video compression.</p>
     <h4>Frames and rate</h4><p><b>Frames</b>: how many frames to record; then recording stops and saves. 0: until Stop. <b>Take</b>: every frame, or every 2nd to 5th (fewer frames, smaller file).</p>
     <h4>Quality and sound</h4><p><b>Video quality</b> is bit rate of video. <b>Sound</b> switches sound on or off; <b>Sound quality</b> is its bit rate.</p>
     <h4>While recording</h4><p>Red mark on screen shows frames done and opens this window. <b>Stop and save</b> saves what is recorded; <b>Cancel</b> saves nothing. Closing window does not stop recording. Border, model or screen mode change stops recording and saves what is done (a file has one picture size). Up to 1000 MB of file: then recording stops and saves.</p>
