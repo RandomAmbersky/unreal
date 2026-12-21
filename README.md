@@ -56,7 +56,7 @@ ZX Spectrum emulator (https://gebcoor-code.github.io/unreal/) based on UnrealSpe
 - On-screen keyboards: ZX+, ZX48, XT (short, arrows in main block) and XTf (full PC keyboard without number pad); joystick, touch mouse, Kempston mouse. A phone in landscape: keyboard is split to both sides of screen.
 - Screen: F6 saves a screenshot (PNG as shown, or ZX screen as SCR); MMC / GOTEK over screen (gray) while DivMMC / Gotek is on, a click switches it off; Hide Menu Bar (top-left corner brings it back), Mix Frames for GMX gigascreen pictures, landscape layout for phones.
 - Load: server lists, a local server folder, files of this computer and browser storage (files kept as they were opened, a ZIP as a ZIP: Mount / Run asks which image).
-- REST API: a link can choose machine and its speed, insert disks, tapes, HDD, SD, MMC and USB stick images, and start a program; 3d= turns the 3D board on (zx3d or atm3d) for a visit; Tools / REST API link builds one (a file from server list brings its own run link into fields).
+- REST API: a link can choose machine and its speed, insert disks, tapes, HDD, SD, MMC and USB stick images, and start a program; 3d= turns the 3D board on (zx3d or atm3d) or off (none) for a visit; Tools / REST API link builds one (a file from server list brings its own run link into fields).
 - Offline copy through a service worker (https or localhost).
 
 ## Hard disks and SD cards
